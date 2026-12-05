@@ -1,0 +1,31 @@
+# Ruuvi MQTT Server Configuration
+
+[broker]
+# Bind address and TCP port for the embedded MQTT v3.1.1 broker
+host = "0.0.0.0"
+port = 1883
+
+# Optional authentication (leave empty for anonymous LAN access)
+username = ""
+password = ""
+
+[ruuvi]
+# Topic prefix configured on the Ruuvi Gateway (default: "ruuvi")
+topic_prefix = "ruuvi"
+
+# Deduplicate repeated BLE advertisements with the same measurement sequence number
+deduplicate = true
+
+# Optional friendly names for your RuuviTag sensors (keyed by uppercase MAC address)
+[ruuvi.sensor_names]
+# "CB:B8:33:4C:88:4F" = "Living Room"
+# "E3:75:CF:37:4E:23" = "Outdoor Balcony"
+
+[logging]
+# Log level: DEBUG, INFO, WARNING, ERROR
+level = "INFO"
+
+# Output format for incoming Ruuvi data:
+# - "pretty": human-readable aligned key/value columns
+# - "json": single-line structured JSON objects (JSONL)
+format = "pretty"
